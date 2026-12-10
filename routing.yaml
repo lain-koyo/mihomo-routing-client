@@ -6,296 +6,791 @@ dns:
   use-hosts: true
   use-system-hosts: false
   respect-rules: true
-  listen: "0.0.0.0:53"
-  enhanced-mode: "redir-host"
-  fake-ip-range: "198.18.0.1/16"
+  listen: 0.0.0.0:53
+  enhanced-mode: redir-host
+  fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
-    - "dns.msftnsci.com"
-    - "www.msftnsci.com"
-    - "www.msftconnecttest.com"
-  fake-ip-filter-mode: "blacklist"
+  - dns.msftnsci.com
+  - www.msftnsci.com
+  - www.msftconnecttest.com
+  fake-ip-filter-mode: blacklist
   nameserver:
-    - "https://8.8.8.8/dns-query"
+  - https://8.8.8.8/dns-query
   default-nameserver:
-    - "77.88.8.8"
-    - "8.8.8.8"
+  - 77.88.8.8
+  - 8.8.8.8
   proxy-server-nameserver:
-    - "https://77.88.8.8/dns-query"
+  - https://77.88.8.8/dns-query
   direct-nameserver:
-    - "https://77.88.8.8/dns-query"
+  - https://77.88.8.8/dns-query
   direct-nameserver-follow-policy: false
   nameserver-policy:
-    "geosite:private":
-      - "https://77.88.8.8/dns-query"
-    "+.ru,+.su,+.xn--p1ai,+.nalog.ru":
-      - "https://77.88.8.8/dns-query"
-
+    geosite:private:
+    - https://77.88.8.8/dns-query
+    +.ru,+.su,+.xn--p1ai,+.nalog.ru:
+    - https://77.88.8.8/dns-query
+  hosts:
+    lkfl2.nalog.ru: 213.24.64.175
+    lknpd.nalog.ru: 213.24.64.181
 sniffer:
   enable: true
   override-destination: true
   force-dns-mapping: true
   parse-pure-ip: true
   skip-domain:
-    - "+.nalog.ru"
+  - +.nalog.ru
   sniff:
     HTTP:
       ports:
-        - "80"
-        - "8080-8880"
+      - '80'
+      - 8080-8880
       override-destination: true
     TLS:
       ports:
-        - "443"
-        - "8443"
+      - '443'
+      - '8443'
     QUIC:
       ports:
-        - "443"
-        - "8443"
-
+      - '443'
+      - '8443'
 rule-providers:
   apple:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/apple.mrs"
-    path: "./rules/apple.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/apple.mrs
+    path: ./rules/apple.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   category-ads:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/category-ads.mrs"
-    path: "./rules/category-ads.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/category-ads.mrs
+    path: ./rules/category-ads.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   category-ru:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/category-ru.mrs"
-    path: "./rules/category-ru.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/category-ru.mrs
+    path: ./rules/category-ru.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   direct-ips:
-    type: "http"
-    behavior: "ipcidr"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip/release/mihomo/direct.mrs"
-    path: "./rules/direct.mrs"
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip/release/mihomo/direct.mrs
+    path: ./rules/direct.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   epicgames:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/epicgames.mrs"
-    path: "./rules/epicgames.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/epicgames.mrs
+    path: ./rules/epicgames.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   escapefromtarkov:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/escapefromtarkov.mrs"
-    path: "./rules/escapefromtarkov.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/escapefromtarkov.mrs
+    path: ./rules/escapefromtarkov.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   faceit:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/faceit.mrs"
-    path: "./rules/faceit.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/faceit.mrs
+    path: ./rules/faceit.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   github:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/github.mrs"
-    path: "./rules/github.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/github.mrs
+    path: ./rules/github.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   google-play:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/google-play.mrs"
-    path: "./rules/google-play.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/google-play.mrs
+    path: ./rules/google-play.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   microsoft:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/microsoft.mrs"
-    path: "./rules/microsoft.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/microsoft.mrs
+    path: ./rules/microsoft.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   pinterest:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/pinterest.mrs"
-    path: "./rules/pinterest.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/pinterest.mrs
+    path: ./rules/pinterest.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   private-domains:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/private.mrs"
-    path: "./rules/private.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/private.mrs
+    path: ./rules/private.mrs
     interval: 2592000
-    proxy: "PROXY"
+    proxy: DIRECT
   private-ips:
-    type: "http"
-    behavior: "ipcidr"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip/release/mihomo/private.mrs"
-    path: "./rules/private-ips.mrs"
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip/release/mihomo/private.mrs
+    path: ./rules/private-ips.mrs
     interval: 2592000
-    proxy: "PROXY"
+    proxy: DIRECT
   riot:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/riot.mrs"
-    path: "./rules/riot.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/riot.mrs
+    path: ./rules/riot.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   steam:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/steam.mrs"
-    path: "./rules/steam.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/steam.mrs
+    path: ./rules/steam.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   telegram:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/telegram.mrs"
-    path: "./rules/telegram.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/telegram.mrs
+    path: ./rules/telegram.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   torrent-domains:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/torrent.mrs"
-    path: "./rules/torrent.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/torrent.mrs
+    path: ./rules/torrent.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   twitch:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/twitch.mrs"
-    path: "./rules/twitch.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/twitch.mrs
+    path: ./rules/twitch.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   twitch-ads:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/twitch-ads.mrs"
-    path: "./rules/twitch-ads.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/twitch-ads.mrs
+    path: ./rules/twitch-ads.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   whitelist:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/whitelist.mrs"
-    path: "./rules/whitelist.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/whitelist.mrs
+    path: ./rules/whitelist.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   win-spy:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/win-spy.mrs"
-    path: "./rules/win-spy.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/win-spy.mrs
+    path: ./rules/win-spy.mrs
     interval: 86400
-    proxy: "PROXY"
+    proxy: DIRECT
   youtube:
-    type: "http"
-    behavior: "domain"
-    format: "mrs"
-    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/youtube.mrs"
-    path: "./rules/youtube.mrs"
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/youtube.mrs
+    path: ./rules/youtube.mrs
     interval: 86400
-    proxy: "PROXY"
-
+    proxy: DIRECT
 proxy-groups:
-  - name: "PROXY"
-    type: "select"
-    include-all: true
-  - name: "⚡ Авто"
-    type: "url-test"
-    include-all: true
-    url: "https://www.gstatic.com/generate_204"
-    interval: 300
-    tolerance: 150
-  - name: "🛡 VPN"
-    type: "select"
-    proxies:
-      - "⚡ Авто"
-      - "PROXY"
-  - name: "📺 Youtube"
-    type: "select"
-    proxies:
-      - "🛡 VPN"
-      - "PROXY"
-  - name: "💬 Discord.exe"
-    type: "select"
-    proxies:
-      - "🛡 VPN"
-      - "PROXY"
-  - name: "🎮 Игры"
-    type: "select"
-    proxies:
-      - "🔓 Без VPN"
-      - "🛡 VPN"
-  - name: "🔓 Без VPN"
-    type: "select"
-    hidden: true
-    proxies:
-      - "DIRECT"
-  - name: "⛔ Блок"
-    type: "select"
-    hidden: true
-    proxies:
-      - "REJECT"
-
+- name: PROXY
+  type: select
+  include-all: true
 rules:
-  - "RULE-SET,private-ips,DIRECT,no-resolve"
-  - "RULE-SET,private-domains,DIRECT"
-  - "RULE-SET,win-spy,REJECT-DROP"
-  - "RULE-SET,torrent-domains,REJECT-DROP"
-  - "RULE-SET,category-ads,REJECT-DROP"
-  - "RULE-SET,google-play,🛡 VPN"
-  - "RULE-SET,github,🛡 VPN"
-  - "RULE-SET,twitch-ads,🛡 VPN"
-  - "RULE-SET,youtube,🛡 VPN"
-  - "RULE-SET,telegram,🛡 VPN"
-  - "RULE-SET,category-ru,DIRECT"
-  - "RULE-SET,whitelist,DIRECT"
-  - "RULE-SET,microsoft,DIRECT"
-  - "RULE-SET,apple,DIRECT"
-  - "RULE-SET,epicgames,DIRECT"
-  - "RULE-SET,riot,DIRECT"
-  - "RULE-SET,escapefromtarkov,DIRECT"
-  - "RULE-SET,steam,DIRECT"
-  - "RULE-SET,twitch,DIRECT"
-  - "RULE-SET,pinterest,DIRECT"
-  - "RULE-SET,faceit,DIRECT"
-  - "RULE-SET,direct-ips,DIRECT"
-  - "DOMAIN-SUFFIX,ru,DIRECT"
-  - "DOMAIN-SUFFIX,su,DIRECT"
-  - "DOMAIN-SUFFIX,рф,DIRECT"
-  - "DOMAIN-SUFFIX,xn--p1ai,DIRECT"
-  - "MATCH,🛡 VPN"
+- PROCESS-NAME,az.vtb.android,DIRECT
+- PROCESS-NAME,business.gid.hero,DIRECT
+- PROCESS-NAME,business.gid.universe,DIRECT
+- PROCESS-NAME,centrida.neftmagistral,DIRECT
+- PROCESS-NAME,chat.strelka,DIRECT
+- PROCESS-NAME,club.chizhik,DIRECT
+- PROCESS-NAME,club.skllzz.fitness,DIRECT
+- PROCESS-NAME,com.allgoritm.youla,DIRECT
+- PROCESS-NAME,com.asmo.infometeos,DIRECT
+- PROCESS-NAME,com.avito.android,DIRECT
+- PROCESS-NAME,com.birzha_rt,DIRECT
+- PROCESS-NAME,com.bogg.art.vkt,DIRECT
+- PROCESS-NAME,com.dartit.mobileagent,DIRECT
+- PROCESS-NAME,com.dartit.rtcabinet,DIRECT
+- PROCESS-NAME,com.dartit.RTcabinet,DIRECT
+- PROCESS-NAME,com.equeo.megafondraiv,DIRECT
+- PROCESS-NAME,com.evrasiar,DIRECT
+- PROCESS-NAME,com.gloriajeans.mobile,DIRECT
+- PROCESS-NAME,com.gmeteos.infometeos,DIRECT
+- PROCESS-NAME,com.gnivts.ausn,DIRECT
+- PROCESS-NAME,com.gnivts.selfemployed,DIRECT
+- PROCESS-NAME,com.goodok.mts,DIRECT
+- PROCESS-NAME,com.gpn.azs,DIRECT
+- PROCESS-NAME,com.grotem.match,DIRECT
+- PROCESS-NAME,com.horosho.tips,DIRECT
+- PROCESS-NAME,com.icemobile.lenta.prod,DIRECT
+- PROCESS-NAME,com.idamob.tinkoff.android,DIRECT
+- PROCESS-NAME,com.indygomobi.detifm,DIRECT
+- PROCESS-NAME,com.indygomobi.relaxfm,DIRECT
+- PROCESS-NAME,com.indygomobi.zenit,DIRECT
+- PROCESS-NAME,com.invitro.app,DIRECT
+- PROCESS-NAME,com.iw_group.volna,DIRECT
+- PROCESS-NAME,com.iwedia.ui.beeline.atv,DIRECT
+- PROCESS-NAME,com.kazanexpress.ke_app,DIRECT
+- PROCESS-NAME,com.keenetic.kn,DIRECT
+- PROCESS-NAME,com.kg.app.dmb,DIRECT
+- PROCESS-NAME,com.kms.free,DIRECT
+- PROCESS-NAME,com.lamoda.lite,DIRECT
+- PROCESS-NAME,com.lenta.employee,DIRECT
+- PROCESS-NAME,com.lenta.lentochka_service,DIRECT
+- PROCESS-NAME,com.leroymerlin.mobile,DIRECT
+- PROCESS-NAME,com.logistic.sdek,DIRECT
+- PROCESS-NAME,com.loyaltyplant.partner.subway,DIRECT
+- PROCESS-NAME,com.magnit.delivery.courier,DIRECT
+- PROCESS-NAME,com.match.club,DIRECT
+- PROCESS-NAME,com.matchtv.rustore,DIRECT
+- PROCESS-NAME,com.maxxt.recordradio,DIRECT
+- PROCESS-NAME,com.mcd.superapp,DIRECT
+- PROCESS-NAME,com.mcptt,DIRECT
+- PROCESS-NAME,com.megafon.kk,DIRECT
+- PROCESS-NAME,com.megafon.maps,DIRECT
+- PROCESS-NAME,com.megafon.mcca.android.store,DIRECT
+- PROCESS-NAME,com.megafon.rk,DIRECT
+- PROCESS-NAME,com.mm.rk,DIRECT
+- PROCESS-NAME,com.mobium12580.app,DIRECT
+- PROCESS-NAME,com.moex.finuslugi,DIRECT
+- PROCESS-NAME,com.moscowsport,DIRECT
+- PROCESS-NAME,com.mts.who_calls,DIRECT
+- PROCESS-NAME,com.my.mygamesapp,DIRECT
+- PROCESS-NAME,com.mzmobile,DIRECT
+- PROCESS-NAME,com.national.lottery,DIRECT
+- PROCESS-NAME,com.navplatform.navigator.public,DIRECT
+- PROCESS-NAME,com.notissimus.allinstruments.android,DIRECT
+- PROCESS-NAME,com.octopod.russianpost.client.android,DIRECT
+- PROCESS-NAME,com.onecwearable.keyboard.rustore,DIRECT
+- PROCESS-NAME,com.orgp.spbpodorozhnik,DIRECT
+- PROCESS-NAME,com.perm.kate,DIRECT
+- PROCESS-NAME,com.perm.kate_new_6,DIRECT
+- PROCESS-NAME,com.platfomni.gorzdrav,DIRECT
+- PROCESS-NAME,com.pobeda.anniversary,DIRECT
+- PROCESS-NAME,com.pogoda.infometeos,DIRECT
+- PROCESS-NAME,com.premiumbonus.jamm.ramen,DIRECT
+- PROCESS-NAME,com.programmisty.emiasapp,DIRECT
+- PROCESS-NAME,com.punicapp.whoosh,DIRECT
+- PROCESS-NAME,com.rostelecom.printservice,DIRECT
+- PROCESS-NAME,com.ru.dixy,DIRECT
+- PROCESS-NAME,com.rzd.eventsrzd,DIRECT
+- PROCESS-NAME,com.salute.smarthome.prod,DIRECT
+- PROCESS-NAME,com.sberauto.mobile,DIRECT
+- PROCESS-NAME,com.sberbank.sberpravo,DIRECT
+- PROCESS-NAME,com.sdkit.search.app,DIRECT
+- PROCESS-NAME,com.spbtv.rosing,DIRECT
+- PROCESS-NAME,com.studio.kpas,DIRECT
+- PROCESS-NAME,com.svoi.bank,DIRECT
+- PROCESS-NAME,com.taxsee.taxsee,DIRECT
+- PROCESS-NAME,com.tdm.messenger,DIRECT
+- PROCESS-NAME,com.teremok.keys,DIRECT
+- PROCESS-NAME,com.tjuraniaapp,DIRECT
+- PROCESS-NAME,com.tseh85,DIRECT
+- PROCESS-NAME,com.uchi.app,DIRECT
+- PROCESS-NAME,com.uip.gosuslugi2,DIRECT
+- PROCESS-NAME,com.uma.musicvk,DIRECT
+- PROCESS-NAME,com.vk.admin,DIRECT
+- PROCESS-NAME,com.vk.calls,DIRECT
+- PROCESS-NAME,com.vk.clips,DIRECT
+- PROCESS-NAME,com.vk.im,DIRECT
+- PROCESS-NAME,com.vk.love,DIRECT
+- PROCESS-NAME,com.vk.mail,DIRECT
+- PROCESS-NAME,com.vk.tv,DIRECT
+- PROCESS-NAME,com.vk.vkvideo,DIRECT
+- PROCESS-NAME,com.vkontakte.android,DIRECT
+- PROCESS-NAME,com.vkusvill.courier,DIRECT
+- PROCESS-NAME,com.vkusvill.vacancy,DIRECT
+- PROCESS-NAME,com.vtosters.lite,DIRECT
+- PROCESS-NAME,com.wbextdelivery,DIRECT
+- PROCESS-NAME,com.wbpoint.android.prod.release,DIRECT
+- PROCESS-NAME,com.wbstream_app,DIRECT
+- PROCESS-NAME,com.whsd.whsdapp,DIRECT
+- PROCESS-NAME,com.wildberries.consultations,DIRECT
+- PROCESS-NAME,com.wildberries.ru,DIRECT
+- PROCESS-NAME,com.wildberries.wbkey,DIRECT
+- PROCESS-NAME,com.wms_mm_point.mm_delivery_point,DIRECT
+- PROCESS-NAME,com.yandex.aliceapp,DIRECT
+- PROCESS-NAME,com.yandex.bank,DIRECT
+- PROCESS-NAME,com.yandex.bluecollars,DIRECT
+- PROCESS-NAME,com.yandex.browser,DIRECT
+- PROCESS-NAME,com.yandex.browser.lite,DIRECT
+- PROCESS-NAME,com.yandex.internetometer,DIRECT
+- PROCESS-NAME,com.yandex.iot,DIRECT
+- PROCESS-NAME,com.yandex.lavka,DIRECT
+- PROCESS-NAME,com.yandex.mobile.drive,DIRECT
+- PROCESS-NAME,com.yandex.mobile.realty,DIRECT
+- PROCESS-NAME,com.yandex.plus.game.city,DIRECT
+- PROCESS-NAME,com.yandex.searchapp,DIRECT
+- PROCESS-NAME,com.yandex.shedevrus,DIRECT
+- PROCESS-NAME,com.yandex.shedevrus2,DIRECT
+- PROCESS-NAME,com.yandex.tasks.androidapp,DIRECT
+- PROCESS-NAME,com.yandex.yamb,DIRECT
+- PROCESS-NAME,com.zvooq.openplay,DIRECT
+- PROCESS-NAME,dev.ragnarok.fenrir,DIRECT
+- PROCESS-NAME,dev.ragnarok.fenrir_kate,DIRECT
+- PROCESS-NAME,es.hol.ing.zagsr,DIRECT
+- PROCESS-NAME,games.my.cloud,DIRECT
+- PROCESS-NAME,games.my.cloud.tv,DIRECT
+- PROCESS-NAME,goldapple.ru.goldapple.customers,DIRECT
+- PROCESS-NAME,gpm.tnt_premier,DIRECT
+- PROCESS-NAME,im.dlg.dialogx,DIRECT
+- PROCESS-NAME,im.dlg.enterprise,DIRECT
+- PROCESS-NAME,intech.global.com.beeline,DIRECT
+- PROCESS-NAME,io.github.dovecoteescapee.byedpi,DIRECT
+- PROCESS-NAME,io.itforces.android.timetable,DIRECT
+- PROCESS-NAME,level.travel,DIRECT
+- PROCESS-NAME,live.vkplay.app,DIRECT
+- PROCESS-NAME,logo.com.mbanking,DIRECT
+- PROCESS-NAME,me.membrana.kids.parent.app,DIRECT
+- PROCESS-NAME,megafon.transport.mobile,DIRECT
+- PROCESS-NAME,one.premier.rustoretv,DIRECT
+- PROCESS-NAME,org.orange.mobile,DIRECT
+- PROCESS-NAME,org.rtk.cleaning,DIRECT
+- PROCESS-NAME,otello.dgis.ru,DIRECT
+- PROCESS-NAME,pro.arora.mobile.maradi,DIRECT
+- PROCESS-NAME,pro.arora.mobile.pizza_milana,DIRECT
+- PROCESS-NAME,pro.rocketTech.rocket.rocketapp,DIRECT
+- PROCESS-NAME,pro.sber_zvuk,DIRECT
+- PROCESS-NAME,re.sova.five,DIRECT
+- PROCESS-NAME,ru.abrr.gas,DIRECT
+- PROCESS-NAME,ru.aeroflot,DIRECT
+- PROCESS-NAME,ru.aisa.android.ekpv2,DIRECT
+- PROCESS-NAME,ru.akbars.mobile,DIRECT
+- PROCESS-NAME,ru.alfabank.mobile.android,DIRECT
+- PROCESS-NAME,ru.alfabank.oavdo.amc,DIRECT
+- PROCESS-NAME,ru.alfadirect.app,DIRECT
+- PROCESS-NAME,ru.alfastrah.app,DIRECT
+- PROCESS-NAME,ru.aliexpress.buyer,DIRECT
+- PROCESS-NAME,ru.altarix.mos.pgu,DIRECT
+- PROCESS-NAME,ru.amina.moscow,DIRECT
+- PROCESS-NAME,ru.auto.ara,DIRECT
+- PROCESS-NAME,ru.aviasales,DIRECT
+- PROCESS-NAME,ru.bankuralsib.mb.android,DIRECT
+- PROCESS-NAME,ru.bcs.bcsbank,DIRECT
+- PROCESS-NAME,ru.beeline.beebookreader,DIRECT
+- PROCESS-NAME,ru.beeline.cloud,DIRECT
+- PROCESS-NAME,ru.beeline.dol,DIRECT
+- PROCESS-NAME,ru.beeline.messengerx,DIRECT
+- PROCESS-NAME,ru.beeline.mwpsapp,DIRECT
+- PROCESS-NAME,ru.beeline.pro,DIRECT
+- PROCESS-NAME,ru.beeline.services,DIRECT
+- PROCESS-NAME,ru.beeline.tve.android,DIRECT
+- PROCESS-NAME,ru.beru.android,DIRECT
+- PROCESS-NAME,ru.bkfon,DIRECT
+- PROCESS-NAME,ru.bristol.bristol_app,DIRECT
+- PROCESS-NAME,ru.bspb,DIRECT
+- PROCESS-NAME,ru.burgerking,DIRECT
+- PROCESS-NAME,ru.bus62.SmartTransport,DIRECT
+- PROCESS-NAME,ru.cardsmobile.mw3,DIRECT
+- PROCESS-NAME,ru.cdek.courier,DIRECT
+- PROCESS-NAME,ru.cdek.ek5,DIRECT
+- PROCESS-NAME,ru.chitaigorod.mobile,DIRECT
+- PROCESS-NAME,ru.cian.main,DIRECT
+- PROCESS-NAME,ru.citilink,DIRECT
+- PROCESS-NAME,ru.compass.tag,DIRECT
+- PROCESS-NAME,ru.crptech.b2bmark,DIRECT
+- PROCESS-NAME,ru.crptech.mark,DIRECT
+- PROCESS-NAME,ru.dahl.messenger,DIRECT
+- PROCESS-NAME,ru.datapax.mosobl,DIRECT
+- PROCESS-NAME,ru.detmir.dmbonus,DIRECT
+- PROCESS-NAME,ru.diftechsvc,DIRECT
+- PROCESS-NAME,ru.dikidi,DIRECT
+- PROCESS-NAME,ru.dit.smartstaff,DIRECT
+- PROCESS-NAME,ru.dns.shop.android,DIRECT
+- PROCESS-NAME,ru.dodopizza.app,DIRECT
+- PROCESS-NAME,ru.domclick.mortgage,DIRECT
+- PROCESS-NAME,ru.domopult.mosobleirc.android,DIRECT
+- PROCESS-NAME,ru.drclinics.app.sovcom,DIRECT
+- PROCESS-NAME,ru.drom.pdd.android.app,DIRECT
+- PROCESS-NAME,ru.dublgis.dgismobile,DIRECT
+- PROCESS-NAME,ru.dublgis.dgismobile4preview,DIRECT
+- PROCESS-NAME,ru.fanid,DIRECT
+- PROCESS-NAME,ru.farpost.dromfilter,DIRECT
+- PROCESS-NAME,ru.filit.mvideo.b2c,DIRECT
+- PROCESS-NAME,ru.finassist,DIRECT
+- PROCESS-NAME,ru.fns.billchecker,DIRECT
+- PROCESS-NAME,ru.fns.billchecker.mobile.android,DIRECT
+- PROCESS-NAME,ru.fns.lkfl,DIRECT
+- PROCESS-NAME,ru.foodfox.client,DIRECT
+- PROCESS-NAME,ru.ftc.tc,DIRECT
+- PROCESS-NAME,ru.gazprombank.android.mobilebank.app,DIRECT
+- PROCESS-NAME,ru.gazprompay.android,DIRECT
+- PROCESS-NAME,ru.getpharma.eapteka,DIRECT
+- PROCESS-NAME,ru.gibdd_pay.app,DIRECT
+- PROCESS-NAME,ru.gid.app,DIRECT
+- PROCESS-NAME,ru.gid.eventsapp,DIRECT
+- PROCESS-NAME,ru.gid.most,DIRECT
+- PROCESS-NAME,ru.gnivc.lkip,DIRECT
+- PROCESS-NAME,ru.goods.marketplace,DIRECT
+- PROCESS-NAME,ru.gosuslugi.auto,DIRECT
+- PROCESS-NAME,ru.gosuslugi.culture,DIRECT
+- PROCESS-NAME,ru.gosuslugi.goskey,DIRECT
+- PROCESS-NAME,ru.gosuslugi.migrant,DIRECT
+- PROCESS-NAME,ru.gosuslugi.pos,DIRECT
+- PROCESS-NAME,ru.gosuslugi.pos.executor,DIRECT
+- PROCESS-NAME,ru.gosuslugi.school,DIRECT
+- PROCESS-NAME,ru.gosuslugi.volunteer,DIRECT
+- PROCESS-NAME,ru.hh.android,DIRECT
+- PROCESS-NAME,ru.hh.employer.android,DIRECT
+- PROCESS-NAME,ru.ideast.championat,DIRECT
+- PROCESS-NAME,ru.ideast.humor,DIRECT
+- PROCESS-NAME,ru.ideast.nrj,DIRECT
+- PROCESS-NAME,ru.ideast.romantika,DIRECT
+- PROCESS-NAME,ru.ideast.ru101.rustore,DIRECT
+- PROCESS-NAME,ru.imteleport.plp2,DIRECT
+- PROCESS-NAME,ru.instamart,DIRECT
+- PROCESS-NAME,ru.intech.lki,DIRECT
+- PROCESS-NAME,ru.kari.android,DIRECT
+- PROCESS-NAME,ru.kfc.kfc_delivery,DIRECT
+- PROCESS-NAME,ru.kinopoisk,DIRECT
+- PROCESS-NAME,ru.lenta.lentochka,DIRECT
+- PROCESS-NAME,ru.leonardo.leonardoshop,DIRECT
+- PROCESS-NAME,ru.leroymerlin.employee,DIRECT
+- PROCESS-NAME,ru.leroymerlin.mobile,DIRECT
+- PROCESS-NAME,ru.letobank.prometheus,DIRECT
+- PROCESS-NAME,ru.letu,DIRECT
+- PROCESS-NAME,ru.lewis.dbo,DIRECT
+- PROCESS-NAME,ru.lifepay.pos.alfapos,DIRECT
+- PROCESS-NAME,ru.lifepay.pos.vtb,DIRECT
+- PROCESS-NAME,ru.litres.android,DIRECT
+- PROCESS-NAME,ru.litres.android.readfree,DIRECT
+- PROCESS-NAME,ru.litres.androidtv,DIRECT
+- PROCESS-NAME,ru.livelib.client,DIRECT
+- PROCESS-NAME,ru.m2.squaremeter,DIRECT
+- PROCESS-NAME,ru.m4bank.softpos.alfaru,DIRECT
+- PROCESS-NAME,ru.m4bank.softpos.rshb,DIRECT
+- PROCESS-NAME,ru.m4bank.softpos.vtbpos,DIRECT
+- PROCESS-NAME,ru.magnit.hrtest.android,DIRECT
+- PROCESS-NAME,ru.magnit.mesmag,DIRECT
+- PROCESS-NAME,ru.magnit.tag,DIRECT
+- PROCESS-NAME,ru.magnit.tms.armhde,DIRECT
+- PROCESS-NAME,ru.magnit.vendorapp,DIRECT
+- PROCESS-NAME,ru.mail.biz.avocado,DIRECT
+- PROCESS-NAME,ru.mail.cloud,DIRECT
+- PROCESS-NAME,ru.mail.horo.android,DIRECT
+- PROCESS-NAME,ru.mail.intranet,DIRECT
+- PROCESS-NAME,ru.mail.mailapp,DIRECT
+- PROCESS-NAME,ru.mail.my,DIRECT
+- PROCESS-NAME,ru.mail.search.electroscope,DIRECT
+- PROCESS-NAME,ru.maxidom.ecomm,DIRECT
+- PROCESS-NAME,ru.mbezcen.app,DIRECT
+- PROCESS-NAME,ru.megafon.mlk,DIRECT
+- PROCESS-NAME,ru.megafon.vn.client,DIRECT
+- PROCESS-NAME,ru.megalabs.multifon,DIRECT
+- PROCESS-NAME,ru.megamarket.marketplace,DIRECT
+- PROCESS-NAME,ru.mes.dnevnik,DIRECT
+- PROCESS-NAME,ru.mes.sputnik,DIRECT
+- PROCESS-NAME,ru.mgfoms.pandora,DIRECT
+- PROCESS-NAME,ru.mntk.dostavka.prod,DIRECT
+- PROCESS-NAME,ru.more.play,DIRECT
+- PROCESS-NAME,ru.mos.app,DIRECT
+- PROCESS-NAME,ru.mos.ed,DIRECT
+- PROCESS-NAME,ru.mos.gz,DIRECT
+- PROCESS-NAME,ru.mos.myid,DIRECT
+- PROCESS-NAME,ru.mos.ourcity,DIRECT
+- PROCESS-NAME,ru.mos.polls,DIRECT
+- PROCESS-NAME,ru.mos.um,DIRECT
+- PROCESS-NAME,ru.mos.zaryadye,DIRECT
+- PROCESS-NAME,ru.mosgorpass,DIRECT
+- PROCESS-NAME,ru.mosmetro.metro,DIRECT
+- PROCESS-NAME,ru.mosoblgaz,DIRECT
+- PROCESS-NAME,ru.mosparking.appnew,DIRECT
+- PROCESS-NAME,ru.mosreg.easuz.portal,DIRECT
+- PROCESS-NAME,ru.mosreg.ekjp,DIRECT
+- PROCESS-NAME,ru.mosreg.mingos.mdp.app,DIRECT
+- PROCESS-NAME,ru.mosreg.mo112,DIRECT
+- PROCESS-NAME,ru.mosreg.uslugi.mobile.beta,DIRECT
+- PROCESS-NAME,ru.mts.bank,DIRECT
+- PROCESS-NAME,ru.mts.books.droid,DIRECT
+- PROCESS-NAME,ru.mts.live.app,DIRECT
+- PROCESS-NAME,ru.mts.mtscode,DIRECT
+- PROCESS-NAME,ru.mts.mtstv,DIRECT
+- PROCESS-NAME,ru.mts.music.android,DIRECT
+- PROCESS-NAME,ru.mts.mymts,DIRECT
+- PROCESS-NAME,ru.mts.pay,DIRECT
+- PROCESS-NAME,ru.mts.twomem,DIRECT
+- PROCESS-NAME,ru.mts.vdome.resident,DIRECT
+- PROCESS-NAME,ru.mvm.eldo,DIRECT
+- PROCESS-NAME,ru.mybook,DIRECT
+- PROCESS-NAME,ru.myspar,DIRECT
+- PROCESS-NAME,ru.nalog.rmr.client,DIRECT
+- PROCESS-NAME,ru.netbynet.app.personal_cabinet,DIRECT
+- PROCESS-NAME,ru.netcraze.app,DIRECT
+- PROCESS-NAME,ru.nspk.mir.loyalty,DIRECT
+- PROCESS-NAME,ru.nspk.mirpay,DIRECT
+- PROCESS-NAME,ru.nspk.sbpay,DIRECT
+- PROCESS-NAME,ru.ntv.client,DIRECT
+- PROCESS-NAME,ru.ntv.client.tv,DIRECT
+- PROCESS-NAME,ru.ntv.today,DIRECT
+- PROCESS-NAME,ru.ntvplus.service,DIRECT
+- PROCESS-NAME,ru.ok.android,DIRECT
+- PROCESS-NAME,ru.ok.dating,DIRECT
+- PROCESS-NAME,ru.okbmei.gosservice,DIRECT
+- PROCESS-NAME,ru.oneme.app,DIRECT
+- PROCESS-NAME,ru.onlime.my.app,DIRECT
+- PROCESS-NAME,ru.ostrovok.android,DIRECT
+- PROCESS-NAME,ru.otpbank.mobile,DIRECT
+- PROCESS-NAME,ru.ozon.app.android,DIRECT
+- PROCESS-NAME,ru.ozon.chatzone,DIRECT
+- PROCESS-NAME,ru.ozon.fintech.apvz,DIRECT
+- PROCESS-NAME,ru.ozon.fintech.finance,DIRECT
+- PROCESS-NAME,ru.ozon.fintech.sme,DIRECT
+- PROCESS-NAME,ru.ozon.flex,DIRECT
+- PROCESS-NAME,ru.ozon.fresh,DIRECT
+- PROCESS-NAME,ru.ozon.hire,DIRECT
+- PROCESS-NAME,ru.ozon.magistral,DIRECT
+- PROCESS-NAME,ru.ozon.maple_app,DIRECT
+- PROCESS-NAME,ru.ozon.ozon_pvz,DIRECT
+- PROCESS-NAME,ru.ozon.profit,DIRECT
+- PROCESS-NAME,ru.ozon.select,DIRECT
+- PROCESS-NAME,ru.ozon.seller_app,DIRECT
+- PROCESS-NAME,ru.ozon.tv,DIRECT
+- PROCESS-NAME,ru.paribet,DIRECT
+- PROCESS-NAME,ru.perekrestok.app,DIRECT
+- PROCESS-NAME,ru.pichesky.rosneft,DIRECT
+- PROCESS-NAME,ru.pikabu.android,DIRECT
+- PROCESS-NAME,ru.plazius.cofix,DIRECT
+- PROCESS-NAME,ru.plus.bookmate,DIRECT
+- PROCESS-NAME,ru.profmedia.avtoradio,DIRECT
+- PROCESS-NAME,ru.profmedia.likefm,DIRECT
+- PROCESS-NAME,ru.pyaterochka.app.browser,DIRECT
+- PROCESS-NAME,ru.rabota.app2,DIRECT
+- PROCESS-NAME,ru.raiffeisennews,DIRECT
+- PROCESS-NAME,ru.rambler.horoscopes.twa,DIRECT
+- PROCESS-NAME,ru.rambler.mail,DIRECT
+- PROCESS-NAME,ru.reksoft.okey,DIRECT
+- PROCESS-NAME,ru.rgs.lk,DIRECT
+- PROCESS-NAME,ru.ritmmedia.yappy,DIRECT
+- PROCESS-NAME,ru.rolf.rolf,DIRECT
+- PROCESS-NAME,ru.rosbank.android.beta,DIRECT
+- PROCESS-NAME,ru.rostel,DIRECT
+- PROCESS-NAME,ru.rostelecom.ideas,DIRECT
+- PROCESS-NAME,ru.rostelecom.vatsmobilelk,DIRECT
+- PROCESS-NAME,ru.rshb.dbo,DIRECT
+- PROCESS-NAME,ru.rshb.dboul,DIRECT
+- PROCESS-NAME,ru.rshb.digitalcoworkeroffice,DIRECT
+- PROCESS-NAME,ru.rshb.ips_qr,DIRECT
+- PROCESS-NAME,ru.rshb.privatebusiness,DIRECT
+- PROCESS-NAME,ru.rshb.svoe_rodnoe,DIRECT
+- PROCESS-NAME,ru.rshb.svoedom_android,DIRECT
+- PROCESS-NAME,ru.rshb.svojfermer,DIRECT
+- PROCESS-NAME,ru.rt.key,DIRECT
+- PROCESS-NAME,ru.rt.life,DIRECT
+- PROCESS-NAME,ru.rt.masterkey,DIRECT
+- PROCESS-NAME,ru.rt.mb_installer,DIRECT
+- PROCESS-NAME,ru.rt.mobileoffice,DIRECT
+- PROCESS-NAME,ru.rt.ritm,DIRECT
+- PROCESS-NAME,ru.rt.smarthome,DIRECT
+- PROCESS-NAME,ru.rt.video.app.mobile,DIRECT
+- PROCESS-NAME,ru.rt.video.app.mobile.b2b,DIRECT
+- PROCESS-NAME,ru.rt.video.app.tv,DIRECT
+- PROCESS-NAME,ru.rt.videocomfort,DIRECT
+- PROCESS-NAME,ru.rt.wfm,DIRECT
+- PROCESS-NAME,ru.rtdc.kakdela,DIRECT
+- PROCESS-NAME,ru.russianhighways.mobile,DIRECT
+- PROCESS-NAME,ru.russianpost.pechkin,DIRECT
+- PROCESS-NAME,ru.rutube.app,DIRECT
+- PROCESS-NAME,ru.rutube.app.tv,DIRECT
+- PROCESS-NAME,ru.rutube.RutubeKids,DIRECT
+- PROCESS-NAME,ru.rutube.studio,DIRECT
+- PROCESS-NAME,ru.rzd.cargolk,DIRECT
+- PROCESS-NAME,ru.rzd.newsdo.skills,DIRECT
+- PROCESS-NAME,ru.rzd.pass,DIRECT
+- PROCESS-NAME,ru.salute.b2b.prod,DIRECT
+- PROCESS-NAME,ru.sbcs.store,DIRECT
+- PROCESS-NAME,ru.sber.csradar,DIRECT
+- PROCESS-NAME,ru.sber.telecom,DIRECT
+- PROCESS-NAME,ru.sberbank.investor,DIRECT
+- PROCESS-NAME,ru.sberbank.onlineencashment,DIRECT
+- PROCESS-NAME,ru.sberbank.sberkids,DIRECT
+- PROCESS-NAME,ru.sberbank.sbersign,DIRECT
+- PROCESS-NAME,ru.sberbank_sbbol,DIRECT
+- PROCESS-NAME,ru.sberbankmobile,DIRECT
+- PROCESS-NAME,ru.sberins.insureapp.android,DIRECT
+- PROCESS-NAME,ru.sbermegamarket.pro,DIRECT
+- PROCESS-NAME,ru.serebryakovas.lukoilmobileapp,DIRECT
+- PROCESS-NAME,ru.setka,DIRECT
+- PROCESS-NAME,ru.sigma.gisgkh,DIRECT
+- PROCESS-NAME,ru.sima_land.spb.market,DIRECT
+- PROCESS-NAME,ru.smclinic.app.lk,DIRECT
+- PROCESS-NAME,ru.smmd.superdelivery,DIRECT
+- PROCESS-NAME,ru.sovcombank.dms,DIRECT
+- PROCESS-NAME,ru.sovcombank.investor,DIRECT
+- PROCESS-NAME,ru.sovcomcard.halva.v1,DIRECT
+- PROCESS-NAME,ru.spb.dnevnik,DIRECT
+- PROCESS-NAME,ru.spb.iac.dnevnikspb_new,DIRECT
+- PROCESS-NAME,ru.spb.parking,DIRECT
+- PROCESS-NAME,ru.sportmaster.app,DIRECT
+- PROCESS-NAME,ru.start.androidmobile,DIRECT
+- PROCESS-NAME,ru.stoloto.mobile,DIRECT
+- PROCESS-NAME,ru.sunlight.sunlight,DIRECT
+- PROCESS-NAME,ru.systtech.megafon.mobile,DIRECT
+- PROCESS-NAME,ru.tander.magnit,DIRECT
+- PROCESS-NAME,ru.tander.mobile_scout_flutter,DIRECT
+- PROCESS-NAME,ru.tatneft.gasstations,DIRECT
+- PROCESS-NAME,ru.taxovichkof.android,DIRECT
+- PROCESS-NAME,ru.tbank.online,DIRECT
+- PROCESS-NAME,ru.technokad.digitalkey,DIRECT
+- PROCESS-NAME,ru.tele2.mytele2,DIRECT
+- PROCESS-NAME,ru.tii.lkcomu,DIRECT
+- PROCESS-NAME,ru.tinkoff.bnpl,DIRECT
+- PROCESS-NAME,ru.tinkoff.invest.course,DIRECT
+- PROCESS-NAME,ru.tinkoff.investing,DIRECT
+- PROCESS-NAME,ru.tinkoff.magent,DIRECT
+- PROCESS-NAME,ru.tinkoff.mvno,DIRECT
+- PROCESS-NAME,ru.tinkoff.posterminal,DIRECT
+- PROCESS-NAME,ru.tinkoff.sme,DIRECT
+- PROCESS-NAME,ru.tntmusic.tv,DIRECT
+- PROCESS-NAME,ru.tokyocity.tokyocity,DIRECT
+- PROCESS-NAME,ru.troika.regional,DIRECT
+- PROCESS-NAME,ru.tutu.etrains,DIRECT
+- PROCESS-NAME,ru.tutu.tutu_emp,DIRECT
+- PROCESS-NAME,ru.ues.users_personal_account,DIRECT
+- PROCESS-NAME,ru.ufanet.myufanet,DIRECT
+- PROCESS-NAME,ru.urentbike.app,DIRECT
+- PROCESS-NAME,ru.usetech.velobike.v2,DIRECT
+- PROCESS-NAME,ru.utk.dostavka,DIRECT
+- PROCESS-NAME,ru.vk.hrtek,DIRECT
+- PROCESS-NAME,ru.vk.store,DIRECT
+- PROCESS-NAME,ru.vk.video,DIRECT
+- PROCESS-NAME,ru.vkmusic.audio,DIRECT
+- PROCESS-NAME,ru.vkpm.comedy,DIRECT
+- PROCESS-NAME,ru.vkusvill,DIRECT
+- PROCESS-NAME,ru.vseapteki,DIRECT
+- PROCESS-NAME,ru.vtb.corporate.android.main_application,DIRECT
+- PROCESS-NAME,ru.vtb.invest,DIRECT
+- PROCESS-NAME,ru.vtb.smb,DIRECT
+- PROCESS-NAME,ru.vtb24.mobilebanking.android,DIRECT
+- PROCESS-NAME,ru.wb.courier,DIRECT
+- PROCESS-NAME,ru.wb.go,DIRECT
+- PROCESS-NAME,ru.wb.guru,DIRECT
+- PROCESS-NAME,ru.wb.wband,DIRECT
+- PROCESS-NAME,ru.wildberries.books,DIRECT
+- PROCESS-NAME,ru.wildberries.manager,DIRECT
+- PROCESS-NAME,ru.wildberries.team,DIRECT
+- PROCESS-NAME,ru.wildberries.team2,DIRECT
+- PROCESS-NAME,ru.wildberries.wbpayclient,DIRECT
+- PROCESS-NAME,ru.winelab,DIRECT
+- PROCESS-NAME,ru.wink.music,DIRECT
+- PROCESS-NAME,ru.wink.music.tv,DIRECT
+- PROCESS-NAME,ru.x5.foodru.rs,DIRECT
+- PROCESS-NAME,ru.x5.key,DIRECT
+- PROCESS-NAME,ru.x5.mfpnew,DIRECT
+- PROCESS-NAME,ru.x5.mrm_android.personaldevice,DIRECT
+- PROCESS-NAME,ru.x5.omni,DIRECT
+- PROCESS-NAME,ru.x5.opermax.aura,DIRECT
+- PROCESS-NAME,ru.x5.rooms,DIRECT
+- PROCESS-NAME,ru.x5.wl.slata,DIRECT
+- PROCESS-NAME,ru.x5.wrs2,DIRECT
+- PROCESS-NAME,ru.x5.x5job,DIRECT
+- PROCESS-NAME,ru.yandex.androidkeyboard,DIRECT
+- PROCESS-NAME,ru.yandex.disk,DIRECT
+- PROCESS-NAME,ru.yandex.games,DIRECT
+- PROCESS-NAME,ru.yandex.internetometer,DIRECT
+- PROCESS-NAME,ru.yandex.key,DIRECT
+- PROCESS-NAME,ru.yandex.mail,DIRECT
+- PROCESS-NAME,ru.yandex.market.partner,DIRECT
+- PROCESS-NAME,ru.yandex.metro,DIRECT
+- PROCESS-NAME,ru.yandex.mobile.fmradio,DIRECT
+- PROCESS-NAME,ru.yandex.mobile.gasstations,DIRECT
+- PROCESS-NAME,ru.yandex.music,DIRECT
+- PROCESS-NAME,ru.yandex.practicum.flutter_practicum,DIRECT
+- PROCESS-NAME,ru.yandex.searchplugin,DIRECT
+- PROCESS-NAME,ru.yandex.subtitles,DIRECT
+- PROCESS-NAME,ru.yandex.taxi,DIRECT
+- PROCESS-NAME,ru.yandex.taximeter,DIRECT
+- PROCESS-NAME,ru.yandex.telemost,DIRECT
+- PROCESS-NAME,ru.yandex.translate,DIRECT
+- PROCESS-NAME,ru.yandex.travel,DIRECT
+- PROCESS-NAME,ru.yandex.uber,DIRECT
+- PROCESS-NAME,ru.yandex.weatherplugin,DIRECT
+- PROCESS-NAME,ru.yandex.yandexmaps,DIRECT
+- PROCESS-NAME,ru.yandex.yandexnavi,DIRECT
+- PROCESS-NAME,ru.yandex_team.calendar_app,DIRECT
+- PROCESS-NAME,ru.yoo.business,DIRECT
+- PROCESS-NAME,ru.yoo.kassa,DIRECT
+- PROCESS-NAME,ru.yoo.money,DIRECT
+- PROCESS-NAME,ru.yoo.sdk.kassa.payments.example.release,DIRECT
+- PROCESS-NAME,ru.yota.android,DIRECT
+- PROCESS-NAME,ru.yozhka,DIRECT
+- PROCESS-NAME,ru.zen.android,DIRECT
+- PROCESS-NAME,ru.zhuck.webapp,DIRECT
+- PROCESS-NAME,ru.zolotoy585.customer,DIRECT
+- PROCESS-NAME,ruagro.start.tech,DIRECT
+- PROCESS-NAME,su.azure.paymaster,DIRECT
+- PROCESS-NAME,team.rtds.checkcontrol,DIRECT
+- PROCESS-NAME,tech.clink.emias.emiasqrcode,DIRECT
+- PROCESS-NAME,travel.ozon.mobile,DIRECT
+- PROCESS-NAME,tv.lfstrm.smotreshka,DIRECT
+- PROCESS-NAME,tv.ntvplus.app,DIRECT
+- PROCESS-NAME,tv.ntvplus.app.tv,DIRECT
+- PROCESS-NAME,ua.itaysonlab.vkx,DIRECT
+- PROCESS-NAME,wb.partners,DIRECT
+- PROCESS-NAME,wildberries.business,DIRECT
+- PROCESS-NAME,www.metro.com,DIRECT
+- PROCESS-NAME,youdrive.today,DIRECT
+- RULE-SET,private-ips,DIRECT,no-resolve
+- RULE-SET,private-domains,DIRECT
+- RULE-SET,win-spy,REJECT-DROP
+- RULE-SET,torrent-domains,REJECT-DROP
+- RULE-SET,category-ads,REJECT-DROP
+- RULE-SET,google-play,PROXY
+- RULE-SET,github,PROXY
+- RULE-SET,twitch-ads,PROXY
+- RULE-SET,youtube,PROXY
+- RULE-SET,telegram,PROXY
+- RULE-SET,category-ru,DIRECT
+- RULE-SET,whitelist,DIRECT
+- RULE-SET,microsoft,DIRECT
+- RULE-SET,apple,DIRECT
+- RULE-SET,epicgames,DIRECT
+- RULE-SET,riot,DIRECT
+- RULE-SET,escapefromtarkov,DIRECT
+- RULE-SET,steam,DIRECT
+- RULE-SET,twitch,DIRECT
+- RULE-SET,pinterest,DIRECT
+- RULE-SET,faceit,DIRECT
+- RULE-SET,direct-ips,DIRECT,no-resolve
+- DOMAIN-SUFFIX,ru,DIRECT
+- DOMAIN-SUFFIX,su,DIRECT
+- DOMAIN-SUFFIX,рф,DIRECT
+- DOMAIN-SUFFIX,xn--p1ai,DIRECT
+- MATCH,PROXY
