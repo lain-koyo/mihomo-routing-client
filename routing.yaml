@@ -1,299 +1,301 @@
-# LainDEV — для панели: в поле "Глобальные правила маршрутизации" вставить ТОЛЬКО ССЫЛКУ на этот файл, а не его текст.
-# Тумблер "DNS из удалённых правил" — ВКЛ. Иначе панель выкинет dns/sniffer (она импортирует только группы/провайдеры/правила).
-# В файле нет прокси/нод — их панель добавит сама. Его можно хостить публично (GitHub Gist / raw.githubusercontent).
-
 dns:
   enable: true
-  listen: 0.0.0.0:53
-  ipv6: false
   prefer-h3: false
+  ipv6: false
+  ipv6-timeout: 100
   use-hosts: true
   use-system-hosts: false
   respect-rules: true
-  # FakeDNS: false из старого Happ = redir-host, а НЕ fake-ip
-  enhanced-mode: redir-host
-  # Чем резолвить сами IP-адреса DoH-серверов (bootstrap), чтобы не было курицы-яйца
-  default-nameserver:
-    - 77.88.8.8
-    - 8.8.8.8
-  # Remote DNS из Happ — для всего, что идёт через VPN
+  listen: "0.0.0.0:53"
+  enhanced-mode: "redir-host"
+  fake-ip-range: "198.18.0.1/16"
+  fake-ip-filter:
+        - "dns.msftnsci.com"
+        - "www.msftnsci.com"
+        - "www.msftconnecttest.com"
+  fake-ip-filter-mode: "blacklist"
   nameserver:
-    - https://8.8.8.8/dns-query
-  # Domestic DNS из Happ — для RU/приватных доменов, которые идут напрямую
-  # Не используем geosite:category-ru здесь: его нет в built-in geosite.dat Mihomo, только явные суффиксы + geosite:private
-  nameserver-policy:
-    "geosite:private,+.ru,+.su,+.xn--p1ai,+.nalog.ru":
-      - https://77.88.8.8/dns-query
-  # Через какой DNS резолвить домен самого прокси-сервера (lainova.space) — отечественный, чтобы не зависеть от Google
+        - "https://8.8.8.8/dns-query"
+  default-nameserver:
+        - "77.88.8.8"
+        - "8.8.8.8"
   proxy-server-nameserver:
-    - https://77.88.8.8/dns-query
-  # DNS для DIRECT-соединений
+        - "https://77.88.8.8/dns-query"
   direct-nameserver:
-    - https://77.88.8.8/dns-query
-  # DnsHosts из старого Happ JSON
-  hosts:
-    lkfl2.nalog.ru: 213.24.64.175
-    lknpd.nalog.ru: 213.24.64.181
+        - "https://77.88.8.8/dns-query"
+  direct-nameserver-follow-policy: false
+  nameserver-policy:
+    "geosite:private":
+            - "https://77.88.8.8/dns-query"
+    "+.ru,+.su,+.xn--p1ai,+.nalog.ru":
+            - "https://77.88.8.8/dns-query"
 
 sniffer:
   enable: true
-  parse-pure-ip: true
   override-destination: true
   force-dns-mapping: true
+  parse-pure-ip: true
+  skip-domain:
+        - "+.nalog.ru"
   sniff:
     HTTP:
-      ports: [80, 8080-8880]
+      ports:
+                - "80"
+                - "8080-8880"
       override-destination: true
     TLS:
-      ports: [443, 8443]
+      ports:
+                - "443"
+                - "8443"
     QUIC:
-      ports: [443, 8443]
-  # Не сниффим налоговую — у неё hosts-override выше, и лишнее переопределение SNI не нужно
-  skip-domain:
-    - "+.nalog.ru"
+      ports:
+                - "443"
+                - "8443"
+
+rule-providers:
+  apple:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/apple.mrs"
+    path: "./rules/apple.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  category-ads:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/category-ads.mrs"
+    path: "./rules/category-ads.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  category-ru:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/category-ru.mrs"
+    path: "./rules/category-ru.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  direct-ips:
+    type: "http"
+    behavior: "ipcidr"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip/release/mihomo/direct.mrs"
+    path: "./rules/direct.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  epicgames:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/epicgames.mrs"
+    path: "./rules/epicgames.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  escapefromtarkov:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/escapefromtarkov.mrs"
+    path: "./rules/escapefromtarkov.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  faceit:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/faceit.mrs"
+    path: "./rules/faceit.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  github:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/github.mrs"
+    path: "./rules/github.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  google-play:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/google-play.mrs"
+    path: "./rules/google-play.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  microsoft:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/microsoft.mrs"
+    path: "./rules/microsoft.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  pinterest:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/pinterest.mrs"
+    path: "./rules/pinterest.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  private-domains:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/private.mrs"
+    path: "./rules/private.mrs"
+    interval: 2592000
+    proxy: "PROXY"
+  private-ips:
+    type: "http"
+    behavior: "ipcidr"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip/release/mihomo/private.mrs"
+    path: "./rules/private-ips.mrs"
+    interval: 2592000
+    proxy: "PROXY"
+  riot:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/riot.mrs"
+    path: "./rules/riot.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  steam:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/steam.mrs"
+    path: "./rules/steam.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  telegram:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/telegram.mrs"
+    path: "./rules/telegram.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  torrent-domains:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/torrent.mrs"
+    path: "./rules/torrent.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  【entity-twitch¦canonical_name=Twitch】:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/twitch.mrs"
+    path: "./rules/【entity-twitch¦canonical_name=Twitch】.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  【entity-twitch¦canonical_name=Twitch】-ads:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/twitch-ads.mrs"
+    path: "./rules/【entity-twitch¦canonical_name=Twitch】-ads.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  whitelist:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/whitelist.mrs"
+    path: "./rules/whitelist.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  win-spy:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/win-spy.mrs"
+    path: "./rules/win-spy.mrs"
+    interval: 86400
+    proxy: "PROXY"
+  youtube:
+    type: "http"
+    behavior: "domain"
+    format: "mrs"
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/youtube.mrs"
+    path: "./rules/youtube.mrs"
+    interval: 86400
+    proxy: "PROXY"
 
 proxy-groups:
-- name: PROXY
-  type: select
-  include-all: true
-- name: ⚡ Авто
-  type: url-test
-  tolerance: 150
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  include-all: true
-- name: 🛡 VPN
-  type: select
-  proxies:
-  - ⚡ Авто
-  - PROXY
-- name: 📺 Youtube
-  type: select
-  proxies:
-  - 🛡 VPN
-  - PROXY
-- name: 💬 Discord.exe
-  type: select
-  proxies:
-  - 🛡 VPN
-  - PROXY
-- name: 🎮 Игры
-  type: select
-  proxies:
-  - 🔓 Без VPN
-  - 🛡 VPN
-- name: 🔓 Без VPN
-  type: select
-  hidden: true
-  proxies:
-  - DIRECT
-- name: ⛔ Блок
-  type: select
-  hidden: true
-  proxies:
-  - REJECT
-rule-providers:
-  private-domains:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/private.mrs
-    path: ./ruleset/geosite-private.mrs
-    proxy: PROXY
-    interval: 2592000
-  category-ru:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/category-ru.mrs
-    path: ./ruleset/category-ru.mrs
-    proxy: PROXY
-    interval: 86400
-  whitelist:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/whitelist.mrs
-    path: ./ruleset/whitelist.mrs
-    proxy: PROXY
-    interval: 86400
-  microsoft:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/microsoft.mrs
-    path: ./ruleset/microsoft.mrs
-    proxy: PROXY
-    interval: 86400
-  apple:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/apple.mrs
-    path: ./ruleset/apple.mrs
-    proxy: PROXY
-    interval: 86400
-  epicgames:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/epicgames.mrs
-    path: ./ruleset/epicgames.mrs
-    proxy: PROXY
-    interval: 86400
-  riot:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/riot.mrs
-    path: ./ruleset/riot.mrs
-    proxy: PROXY
-    interval: 86400
-  escapefromtarkov:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/escapefromtarkov.mrs
-    path: ./ruleset/escapefromtarkov.mrs
-    proxy: PROXY
-    interval: 86400
-  steam:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/steam.mrs
-    path: ./ruleset/steam.mrs
-    proxy: PROXY
-    interval: 86400
-  twitch:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/twitch.mrs
-    path: ./ruleset/twitch.mrs
-    proxy: PROXY
-    interval: 86400
-  pinterest:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/pinterest.mrs
-    path: ./ruleset/pinterest.mrs
-    proxy: PROXY
-    interval: 86400
-  faceit:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/faceit.mrs
-    path: ./ruleset/faceit.mrs
-    proxy: PROXY
-    interval: 86400
-  google-play:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/google-play.mrs
-    path: ./ruleset/google-play.mrs
-    proxy: PROXY
-    interval: 86400
-  github:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/github.mrs
-    path: ./ruleset/github.mrs
-    proxy: PROXY
-    interval: 86400
-  twitch-ads:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/twitch-ads.mrs
-    path: ./ruleset/twitch-ads.mrs
-    proxy: PROXY
-    interval: 86400
-  youtube:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/youtube.mrs
-    path: ./ruleset/youtube.mrs
-    proxy: PROXY
-    interval: 86400
-  telegram:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/telegram.mrs
-    path: ./ruleset/telegram.mrs
-    proxy: PROXY
-    interval: 86400
-  win-spy:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/win-spy.mrs
-    path: ./ruleset/win-spy.mrs
-    proxy: PROXY
-    interval: 86400
-  torrent-domains:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/torrent.mrs
-    path: ./ruleset/torrent-domains.mrs
-    proxy: PROXY
-    interval: 86400
-  category-ads:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/category-ads.mrs
-    path: ./ruleset/category-ads.mrs
-    proxy: PROXY
-    interval: 86400
-  private-ips:
-    type: http
-    behavior: ipcidr
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip/release/mihomo/private.mrs
-    path: ./ruleset/geoip-private.mrs
-    proxy: PROXY
-    interval: 2592000
-  direct-ips:
-    type: http
-    behavior: ipcidr
-    format: mrs
-    url: https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip/release/mihomo/direct.mrs
-    path: ./ruleset/direct-ips.mrs
-    proxy: PROXY
-    interval: 86400
+    - name: "PROXY"
+    type: "select"
+    include-all: true
+    - name: "⚡ Авто"
+    type: "url-test"
+    include-all: true
+    url: "https://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 150
+    - name: "🛡 VPN"
+    type: "select"
+    proxies:
+            - "⚡ Авто"
+            - "PROXY"
+    - name: "📺 Youtube"
+    type: "select"
+    proxies:
+            - "🛡 VPN"
+            - "PROXY"
+    - name: "💬 Discord.exe"
+    type: "select"
+    proxies:
+            - "🛡 VPN"
+            - "PROXY"
+    - name: "🎮 Игры"
+    type: "select"
+    proxies:
+            - "🔓 Без VPN"
+            - "🛡 VPN"
+    - name: "🔓 Без VPN"
+    type: "select"
+    hidden: true
+    proxies:
+            - "DIRECT"
+    - name: "⛔ Блок"
+    type: "select"
+    hidden: true
+    proxies:
+            - "REJECT"
+
 rules:
-- RULE-SET,private-ips,DIRECT,no-resolve
-- RULE-SET,private-domains,DIRECT
-- RULE-SET,win-spy,REJECT-DROP
-- RULE-SET,torrent-domains,REJECT-DROP
-- RULE-SET,category-ads,REJECT-DROP
-- RULE-SET,google-play,🛡 VPN
-- RULE-SET,github,🛡 VPN
-- RULE-SET,twitch-ads,🛡 VPN
-- RULE-SET,youtube,🛡 VPN
-- RULE-SET,telegram,🛡 VPN
-- RULE-SET,category-ru,DIRECT
-- RULE-SET,whitelist,DIRECT
-- RULE-SET,microsoft,DIRECT
-- RULE-SET,apple,DIRECT
-- RULE-SET,epicgames,DIRECT
-- RULE-SET,riot,DIRECT
-- RULE-SET,escapefromtarkov,DIRECT
-- RULE-SET,steam,DIRECT
-- RULE-SET,twitch,DIRECT
-- RULE-SET,pinterest,DIRECT
-- RULE-SET,faceit,DIRECT
-- RULE-SET,direct-ips,DIRECT
-- DOMAIN-SUFFIX,ru,DIRECT
-- DOMAIN-SUFFIX,su,DIRECT
-- DOMAIN-SUFFIX,рф,DIRECT
-- DOMAIN-SUFFIX,xn--p1ai,DIRECT
-- MATCH,🛡 VPN
+    - "RULE-SET,private-ips,DIRECT,no-resolve"
+    - "RULE-SET,private-domains,DIRECT"
+    - "RULE-SET,win-spy,REJECT-DROP"
+    - "RULE-SET,torrent-domains,REJECT-DROP"
+    - "RULE-SET,category-ads,REJECT-DROP"
+    - "RULE-SET,google-play,🛡 VPN"
+    - "RULE-SET,github,🛡 VPN"
+    - "RULE-SET,twitch-ads,🛡 VPN"
+    - "RULE-SET,youtube,🛡 VPN"
+    - "RULE-SET,telegram,🛡 VPN"
+    - "RULE-SET,category-ru,DIRECT"
+    - "RULE-SET,whitelist,DIRECT"
+    - "RULE-SET,microsoft,DIRECT"
+    - "RULE-SET,apple,DIRECT"
+    - "RULE-SET,epicgames,DIRECT"
+    - "RULE-SET,riot,DIRECT"
+    - "RULE-SET,escapefromtarkov,DIRECT"
+    - "RULE-SET,steam,DIRECT"
+    - "RULE-SET,twitch,DIRECT"
+    - "RULE-SET,pinterest,DIRECT"
+    - "RULE-SET,faceit,DIRECT"
+    - "RULE-SET,direct-ips,DIRECT"
+    - "DOMAIN-SUFFIX,ru,DIRECT"
+    - "DOMAIN-SUFFIX,su,DIRECT"
+    - "DOMAIN-SUFFIX,рф,DIRECT"
+    - "DOMAIN-SUFFIX,xn--p1ai,DIRECT"
+    - "MATCH,🛡 VPN"
