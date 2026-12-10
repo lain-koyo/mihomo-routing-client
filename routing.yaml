@@ -10,25 +10,25 @@ dns:
   enhanced-mode: "redir-host"
   fake-ip-range: "198.18.0.1/16"
   fake-ip-filter:
-        - "dns.msftnsci.com"
-        - "www.msftnsci.com"
-        - "www.msftconnecttest.com"
+    - "dns.msftnsci.com"
+    - "www.msftnsci.com"
+    - "www.msftconnecttest.com"
   fake-ip-filter-mode: "blacklist"
   nameserver:
-        - "https://8.8.8.8/dns-query"
+    - "https://8.8.8.8/dns-query"
   default-nameserver:
-        - "77.88.8.8"
-        - "8.8.8.8"
+    - "77.88.8.8"
+    - "8.8.8.8"
   proxy-server-nameserver:
-        - "https://77.88.8.8/dns-query"
+    - "https://77.88.8.8/dns-query"
   direct-nameserver:
-        - "https://77.88.8.8/dns-query"
+    - "https://77.88.8.8/dns-query"
   direct-nameserver-follow-policy: false
   nameserver-policy:
     "geosite:private":
-            - "https://77.88.8.8/dns-query"
+      - "https://77.88.8.8/dns-query"
     "+.ru,+.su,+.xn--p1ai,+.nalog.ru":
-            - "https://77.88.8.8/dns-query"
+      - "https://77.88.8.8/dns-query"
 
 sniffer:
   enable: true
@@ -36,21 +36,21 @@ sniffer:
   force-dns-mapping: true
   parse-pure-ip: true
   skip-domain:
-        - "+.nalog.ru"
+    - "+.nalog.ru"
   sniff:
     HTTP:
       ports:
-                - "80"
-                - "8080-8880"
+        - "80"
+        - "8080-8880"
       override-destination: true
     TLS:
       ports:
-                - "443"
-                - "8443"
+        - "443"
+        - "8443"
     QUIC:
       ports:
-                - "443"
-                - "8443"
+        - "443"
+        - "8443"
 
 rule-providers:
   apple:
@@ -189,20 +189,20 @@ rule-providers:
     path: "./rules/torrent.mrs"
     interval: 86400
     proxy: "PROXY"
-  【entity-twitch¦canonical_name=Twitch】:
+  twitch:
     type: "http"
     behavior: "domain"
     format: "mrs"
     url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/twitch.mrs"
-    path: "./rules/【entity-twitch¦canonical_name=Twitch】.mrs"
+    path: "./rules/twitch.mrs"
     interval: 86400
     proxy: "PROXY"
-  【entity-twitch¦canonical_name=Twitch】-ads:
+  twitch-ads:
     type: "http"
     behavior: "domain"
     format: "mrs"
     url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/twitch-ads.mrs"
-    path: "./rules/【entity-twitch¦canonical_name=Twitch】-ads.mrs"
+    path: "./rules/twitch-ads.mrs"
     interval: 86400
     proxy: "PROXY"
   whitelist:
@@ -231,71 +231,71 @@ rule-providers:
     proxy: "PROXY"
 
 proxy-groups:
-    - name: "PROXY"
+  - name: "PROXY"
     type: "select"
     include-all: true
-    - name: "⚡ Авто"
+  - name: "⚡ Авто"
     type: "url-test"
     include-all: true
     url: "https://www.gstatic.com/generate_204"
     interval: 300
     tolerance: 150
-    - name: "🛡 VPN"
+  - name: "🛡 VPN"
     type: "select"
     proxies:
-            - "⚡ Авто"
-            - "PROXY"
-    - name: "📺 Youtube"
+      - "⚡ Авто"
+      - "PROXY"
+  - name: "📺 Youtube"
     type: "select"
     proxies:
-            - "🛡 VPN"
-            - "PROXY"
-    - name: "💬 Discord.exe"
+      - "🛡 VPN"
+      - "PROXY"
+  - name: "💬 Discord.exe"
     type: "select"
     proxies:
-            - "🛡 VPN"
-            - "PROXY"
-    - name: "🎮 Игры"
+      - "🛡 VPN"
+      - "PROXY"
+  - name: "🎮 Игры"
     type: "select"
     proxies:
-            - "🔓 Без VPN"
-            - "🛡 VPN"
-    - name: "🔓 Без VPN"
-    type: "select"
-    hidden: true
-    proxies:
-            - "DIRECT"
-    - name: "⛔ Блок"
+      - "🔓 Без VPN"
+      - "🛡 VPN"
+  - name: "🔓 Без VPN"
     type: "select"
     hidden: true
     proxies:
-            - "REJECT"
+      - "DIRECT"
+  - name: "⛔ Блок"
+    type: "select"
+    hidden: true
+    proxies:
+      - "REJECT"
 
 rules:
-    - "RULE-SET,private-ips,DIRECT,no-resolve"
-    - "RULE-SET,private-domains,DIRECT"
-    - "RULE-SET,win-spy,REJECT-DROP"
-    - "RULE-SET,torrent-domains,REJECT-DROP"
-    - "RULE-SET,category-ads,REJECT-DROP"
-    - "RULE-SET,google-play,🛡 VPN"
-    - "RULE-SET,github,🛡 VPN"
-    - "RULE-SET,twitch-ads,🛡 VPN"
-    - "RULE-SET,youtube,🛡 VPN"
-    - "RULE-SET,telegram,🛡 VPN"
-    - "RULE-SET,category-ru,DIRECT"
-    - "RULE-SET,whitelist,DIRECT"
-    - "RULE-SET,microsoft,DIRECT"
-    - "RULE-SET,apple,DIRECT"
-    - "RULE-SET,epicgames,DIRECT"
-    - "RULE-SET,riot,DIRECT"
-    - "RULE-SET,escapefromtarkov,DIRECT"
-    - "RULE-SET,steam,DIRECT"
-    - "RULE-SET,twitch,DIRECT"
-    - "RULE-SET,pinterest,DIRECT"
-    - "RULE-SET,faceit,DIRECT"
-    - "RULE-SET,direct-ips,DIRECT"
-    - "DOMAIN-SUFFIX,ru,DIRECT"
-    - "DOMAIN-SUFFIX,su,DIRECT"
-    - "DOMAIN-SUFFIX,рф,DIRECT"
-    - "DOMAIN-SUFFIX,xn--p1ai,DIRECT"
-    - "MATCH,🛡 VPN"
+  - "RULE-SET,private-ips,DIRECT,no-resolve"
+  - "RULE-SET,private-domains,DIRECT"
+  - "RULE-SET,win-spy,REJECT-DROP"
+  - "RULE-SET,torrent-domains,REJECT-DROP"
+  - "RULE-SET,category-ads,REJECT-DROP"
+  - "RULE-SET,google-play,🛡 VPN"
+  - "RULE-SET,github,🛡 VPN"
+  - "RULE-SET,twitch-ads,🛡 VPN"
+  - "RULE-SET,youtube,🛡 VPN"
+  - "RULE-SET,telegram,🛡 VPN"
+  - "RULE-SET,category-ru,DIRECT"
+  - "RULE-SET,whitelist,DIRECT"
+  - "RULE-SET,microsoft,DIRECT"
+  - "RULE-SET,apple,DIRECT"
+  - "RULE-SET,epicgames,DIRECT"
+  - "RULE-SET,riot,DIRECT"
+  - "RULE-SET,escapefromtarkov,DIRECT"
+  - "RULE-SET,steam,DIRECT"
+  - "RULE-SET,twitch,DIRECT"
+  - "RULE-SET,pinterest,DIRECT"
+  - "RULE-SET,faceit,DIRECT"
+  - "RULE-SET,direct-ips,DIRECT"
+  - "DOMAIN-SUFFIX,ru,DIRECT"
+  - "DOMAIN-SUFFIX,su,DIRECT"
+  - "DOMAIN-SUFFIX,рф,DIRECT"
+  - "DOMAIN-SUFFIX,xn--p1ai,DIRECT"
+  - "MATCH,🛡 VPN"
